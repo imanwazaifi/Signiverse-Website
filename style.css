@@ -1,0 +1,155 @@
+@font-face {
+  font-family: "Henny_Penny";
+  src: url("./fonts/HennyPenny-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Mansalva";
+  src: url("./fonts/Mansalva-Regular.ttf") format("truetype");
+}
+
+/*.Mansalva-font {
+                font-family: 'Mansalva', cursive !important;
+            }*/
+/*.hero-title {
+                font-family: 'Mansalva', cursive !important;
+                font-size: 100px;
+            }*/
+/*.my-font {
+                font-family: 'Henny_Penny', cursive !important;
+            }*/
+.hero {
+  font-family: "Fredoka", sans-serif;
+  background-image: url("/images/background_sky1_l.png");
+  background-repeat: repeat;
+  animation: moveBG 20s linear infinite;
+}
+
+@keyframes moveBG {
+  from {
+    background-position: 0px 0px;
+  }
+
+  to {
+    background-position: 512px 512px;
+  }
+}
+.dark-blue-bg {
+  background: #12166a;
+}
+.darker-blue-bg {
+  background: #0c043d;
+}
+.website-font {
+  font-family: "Fredoka", sans-serif;
+}
+.team-card {
+  background: #0c043d;
+  border-color: #00ffff;
+  border-radius: 40px;
+  backdrop-filter: blur(15px);
+  transition: transform 0.3s ease;
+}
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #00ffff;
+}
+.glow-text {
+  color: #ffffff;
+  text-shadow:
+    0 0 1px #00ffff,
+    0 0 2px #00ffff,
+    0 0 3px #00ffff,
+    0 0 4px #00ffff;
+}
+img.card-img-top.object-fit-cover.w-100 {
+  max-height: 230px;
+}
+
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link.active {
+  color: #00ffff;
+  box-shadow: 1px 1px 7px aqua;
+  background-color: #12166a;
+  border-color: #00ffff;
+  border-bottom: none;
+  border-bottom-color: transparent;
+}
+
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link {
+  color: #ffffff;
+  background-color: #12166a;
+  min-width: 120px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-bottom-color: transparent;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link:hover:not(.active) {
+  color: #00ffff;
+  background-color: #12166a;
+  min-width: 120px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-bottom-color: transparent;
+}
+
+div#introductionCard {
+  width: 80%;
+  margin-block: 100px;
+  background-color: #0f159a61;
+  border-radius: 40px;
+  padding: 40px;
+  border: 0.5px solid aqua;
+  backdrop-filter: blur(20px);
+  box-shadow: 0.3px 0.3px 6px 0px aqua;
+}
+.introduction-text {
+  font-weight: 300;
+}
+
+.introduction-text {
+  font-weight: 300;
+  color: white;
+  font-size: xx-large;
+  line-height: 1.4;
+  font-family: "Fredoka", sans-serif;
+}
+
+section#introductionSection {
+  background: #12166a;
+}
+p#introHead {
+  color: white;
+  font-size: 40px;
+  font-weight: 600;
+  text-shadow: 2px 3px 20px aqua;
+}
+div#pdfCard {
+  border: 1px solid #0dfff7;
+  border-radius: 0 1rem 1rem 1rem;
+  background-color: #0c043d;
+  box-shadow: 1px 1px 7px aqua;
+}
+
+p#ResearchAndDocumentation {
+  color: white;
+  font-size: 40px;
+  font-weight: 600;
+  text-shadow: 2px 3px 20px aqua;
+}
+
+p#TeamMembers {
+  color: white;
+  font-size: 70px;
+  font-weight: 600;
+  text-shadow: 2px 3px 20px aqua;
+}
+section#competitions {
+  font-family: "Fredoka", sans-serif;
+}

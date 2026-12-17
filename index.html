@@ -1,465 +1,709 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <style>
-            @font-face {
-                font-family: 'Henny_Penny';
-                src: url('./fonts/HennyPenny-Regular.ttf') format('truetype');
-            }
-            @font-face {
-                font-family: 'Mansalva';
-                src: url('./fonts/Mansalva-Regular.ttf') format('truetype');
-            }
-
-            /*.Mansalva-font {
-                font-family: 'Mansalva', cursive !important;
-            }*/
-            /*.hero-title {
-                font-family: 'Mansalva', cursive !important;
-                font-size: 100px;
-            }*/
-             /*.my-font {
-                font-family: 'Henny_Penny', cursive !important;
-            }*/
-            .hero {
-                background-image: url('images/background_sky1_l.png');
-                background-repeat: repeat;
-                animation: moveBG 20s linear infinite;
-            }
-
-            @keyframes moveBG {
-                from {
-                    background-position: 0px 0px;
-                }
-
-                to {
-                    background-position: 512px 512px;
-                }
-            }
-            .dark-blue-bg {
-                background: #12166A;
-            }
-            .darker-blue-bg {
-                background: #0C043D;
-            }
-            .website-font{
-                font-family: cursive;
-            }
-            .team-card {
-                background: #0C043D;
-                border-color: #00ffff;
-                border-radius: 40px;
-                backdrop-filter: blur(15px);
-                transition: transform 0.3s ease;
-            }
-            .team-card:hover {
-                transform: translateY(-10px);
-                box-shadow: 0 0 20px #00ffff;
-            }
-            .glow-text {
-                color: #ffffff; /* لون النص الأساسي */
-                text-shadow: 0 0 1px #00ffff, 0 0 2px #00ffff, 0 0 3px #00ffff, 0 0 4px #00ffff;
-            }
-    </style>
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Fredoka:300,regular,500,600,700"
+      rel="stylesheet"
+    />
+  </head>
+  <body ng-app="myApp" ng-controller="myCtrl">
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg sticky-top darker-blue-bg border-bottom border-info border-opacity-25 shadow-lg">
-        <div class="container website-font">
-            <!-- Brand Logo / Name -->
-            <h2 class=" text-white website-font">Signiverse</h2>
-            <!-- Mobile Toggle Button -->
-            <button class="navbar-toggler border-info" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="text-info">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
-                    </svg>
-                </span>
-            </button>
+    <nav
+      class="navbar navbar-expand-lg sticky-top darker-blue-bg border-bottom border-info border-opacity-25 shadow-lg"
+    >
+      <div class="container website-font">
+        <!-- Brand Logo / Name -->
+        <h2 class="text-white website-font">Signiverse</h2>
+        <!-- Mobile Toggle Button -->
+        <button
+          class="navbar-toggler border-info"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="text-info">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-list"
+              viewBox="0 0 16 16"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+              />
+            </svg>
+          </span>
+        </button>
 
-            <!-- Nav Links -->
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto gap-lg-3 align-items-center text-center website-font py-4 py-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link text-white fw-semibold" href="#challenge">Challenge & Solution</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white hover-info fw-semibold" href="#team">Team Members</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white hover-info fw-semibold" href="#supervisor">Supervisor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white hover-info fw-semibold" href="#competitions">Competitions</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white hover-info hover-info fw-semibold" href="#architecture">Architecture</a>
-                    </li>
-                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <a href="docs/SigniVerse_Final_Documentation.pdf" download="Signiverse_Documentation.pdf" class="btn btn-outline-info btn-sm px-4 rounded-pill text-white shadow-sm">
-                            Documentation
-                        </a>
-                    </li>
-                </ul>
-            </div>
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul
+            class="navbar-nav ms-auto gap-lg-3 align-items-center text-center website-font py-4 py-lg-0"
+          >
+            <li class="nav-item">
+              <a
+                class="nav-link text-white fw-semibold"
+                href="#introductionSection"
+                >Introduction</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white fw-semibold" href="#superviser"
+                >superviser</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white hover-info fw-semibold" href="#team"
+                >Team Members</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white hover-info fw-semibold" href="#Docs"
+                >Documentations</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-white hover-info fw-semibold"
+                href="#competitions"
+                >Competitions</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-white hover-info hover-info fw-semibold"
+                href="#architecture"
+                >Architecture</a
+              >
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
     <!--landing page-->
-    <section class="hero vh-100 d-flex align-items-center justify-content-center">
-        <h1 class="fw-bold text-white text-center website-font display-1">
-            Signiverse
-        </h1>
+    <section
+      class="hero vh-100 d-flex align-items-center justify-content-center"
+    >
+      <h1 class="fw-bold text-white text-center display-1">Signiverse</h1>
     </section>
-    <!--Challenge and solution-->
-    <section id="challenge" class="min-vh-100 dark-blue-bg d-flex flex-column text-white align-items-center justify-content-center">
-        <div class="container h-100 p-5  website-font">
-            <h1 class="glow-text my-4" style="font-size: 70px;">Challenge</h1>
+    <!--introduction-->
+    <section
+      id="introductionSection"
+      class="min-vh-100 px-5 d-flex flex-column text-white align-items-center justify-content-center"
+    >
+      <div class="card" id="introductionCard">
+        <div class="card-body">
+          <p class="mb-4" id="introHead">
+            SigniVerse: Interactive LIU Learning Through AI
+          </p>
+          <p class="introduction-text mb-4">
+            Deaf and Hard-of-Hearing (HoH) children in Jordan lack self-paced,
+            interactive resources for learning Jordanian Sign Language (LIU).
+            Existing educational materials for learning the language remain
+            largely static and non-interactive.
+          </p>
 
-            <h2>
-                Deaf and Hard-of-Hearing children in Jordan have limited access to interactive Jordanian Sign Language learning tools.<br>
-                Most existing independent Jordanian Sign Language learning methods lack engagement and do not provide immediate feedback,
-                making independent practice difficult for deaf children.
-            </h2>
-
-            <h1 class="glow-text my-4" style="font-size: 70px;">Our solution</h1>
-            <h2 class="mb-5">
-                Develop SigniVerse, an AI-powered serious mobile game that uses real-time sign
-                recognition and instant feedback to help children learn Jordanian Sign Language through
-                interactive activities and independent practice.</p>
-            </h2>
+          <p class="introduction-text mb-0">
+            This website introduces <strong>SigniVerse</strong>, an educational
+            serious game that integrates sign recognition models to support LIU
+            learning through interactive gameplay and real-time feedback.
+            Focusing on foundational categories—letters, numbers, and everyday
+            signs—it uses computer vision so learners can self-correct and learn
+            at their own pace.
+          </p>
         </div>
-
+      </div>
     </section>
-
-    <!--team-->
-    <!--team section-->
-    <section id="team" class="min-vh-100 darker-blue-bg">
-        <div class="container website-font py-4 d-flex justify-content-center align-items-center">
-            <div class="row h-100 w-100 g-5 justify-content-center align-items-strech">
-                <div class="d-flex flex-column justify-content-center align-items-center">
-                    <h1 class="website-font text-white text-center my-1" style="font-size: 70px;">Team Members</h1>
-                    <p class="text-info opacity-75 fs-5">The minds behind Signiverse</p>
-                </div>
-                <!-- Member 1 -->
-                <div class="col-12 col-lg-3 d-flex justify-content-center align-items-center">
-                    <div class="card w-100 rounded-5 team-card overflow-hidden">
-                        <img class="card-img-top object-fit-cover w-100" src="images/girl_1.png" alt="Rama Nedal" style="height: auto;" />
-                        <div class="card-body text-center text-white shadow-lg d-flex flex-column align-items-center justify-content-between" style="background-color: #12166A;">
-                            <h4 class="card-title h5 mt-2">Rama Nedal</h4>
-                            <p class="card-text small text-white-50">Signiverse Game developer and designer</p>
-                            <a href="https://www.linkedin.com/in/rama-nedal-181331302/" class="btn btn-outline-info btn-lg px-4 rounded-pill">LinkedIn</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Member 2 -->
-                <div class="col-12 col-lg-3 d-flex justify-content-center align-items-center">
-                    <div class="card w-100 rounded-5 team-card overflow-hidden">
-                        <img class="card-img-top object-fit-cover w-100" src="images/girl_2.png" alt="Farah Alshalalfeh" style="height: auto;" />
-                        <div class="card-body text-center text-white shadow-lg d-flex flex-column align-items-center justify-content-between" style="background-color: #12166A;">
-                            <h4 class="card-title h5 mt-2">Farah Alshalalfeh</h4>
-                            <p class="card-text small text-white-50">Computer vision and machine learning developer</p>
-                            <a href="https://www.linkedin.com/in/farah-alshalalfeh-a11ab8283/" class="btn btn-outline-info btn-lg px-4 rounded-pill">LinkedIn</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Member 3 -->
-                <div class="col-12 col-lg-3 d-flex justify-content-center align-items-center">
-                    <div class="card w-100 rounded-5 team-card overflow-hidden">
-                        <img class="card-img-top object-fit-cover w-100" src="images/girl_3.png" alt="Eman Wazayfy" style="height: auto;" />
-                        <div class="card-body text-center text-white shadow-lg d-flex flex-column align-items-center justify-content-between" style="background-color: #12166A;">
-                            <h4 class="card-title h5 mt-2">Eman Wazayfy</h4>
-                            <p class="card-text small text-white-50">Signiverse Game developer and designer</p>
-                            <a href="https://www.linkedin.com/in/eman-wazayfy-0aa39b247" class="btn  btn-outline-info btn-lg px-4 rounded-pill">LinkedIn</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Member 4 -->
-                <div class="col-12 col-lg-3 d-flex justify-content-center align-items-center">
-                    <div class="card w-100 rounded-5 team-card overflow-hidden">
-                        <img class="card-img-top object-fit-cover w-100" src="images/girl_4.png" alt="Yara Yaghi" style="height: auto;" />
-                        <div class="card-body text-center text-white shadow-lg d-flex flex-column align-items-center justify-content-between" style="background-color: #12166A;">
-                            <h4 class="card-title h5 mt-2">Yara Yaghi</h4>
-                            <p class="card-text small text-white-50">Computer vision and machine learning developer</p>
-                            <a href="https://www.linkedin.com/in/yara1604/" class="btn  btn-outline-info btn-lg px-4 rounded-pill">LinkedIn</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     <!-- University of Jordan & Supervisor Section (Full Height) -->
-    <section id="supervisor" class="dark-blue-bg d-flex align-items-center justify-content-center min-vh-100">
-        <div class="container website-font p-5">
-            <div class="row align-items-center justify-content-center">
-                <div class="col-12 pb-4 d-flex flex-column justify-content-center align-items-center text-center">
-                    <img src="images/dr.webp" class="rounded-circle border border-3 border-info my-4" style="width: 300px;" />
-                    <h2 class="website-font text-white display-5 mb-5">
-                        This project was supervised by <span class="text-info fw-bold">Dr. Abdelbaset J. Assaf</span> from the <span class="text-info">University of Jordan</span>
-                    </h2>
-                    <!-- Download Button Container -->
-                    <div class="d-flex flex-column align-items-center gap-3 pt-2">
-                        <div class="w-100" style="max-width: 320px;">
-                            <a href="docs/SigniVerse_Final_Documentation.pdf" download="Signiverse_Documentation.pdf" class="btn btn-outline-info btn-download-pdf w-100 py-3 rounded-pill fw-bold shadow text-center">
-                                <span>Download Documentation</span>
-                            </a>
-                        </div>
-                        <div class="w-100" style="max-width: 320px;">
-                            <a href="docs/Signiverse_Poster.pdf" download="Signiverse_Poster.pdf" class="btn btn-outline-info btn-download-pdf w-100 py-3 rounded-pill fw-bold shadow text-center">
-                                <span>Download Our Poster</span>
-                            </a>
-                        </div>
-                        <div class="w-100" style="max-width: 320px;">
-                            <a href="docs/final-report-ntp-SigniVerse.pdf" download="final-report-ntp-SigniVerse.pdf" class="btn btn-outline-info btn-download-pdf w-100 py-3 rounded-pill fw-bold shadow text-center">
-                                <span>Download NTP Report</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section
+      id="superviser"
+      class="hero vh-100 d-flex align-items-center justify-content-center"
+    >
+      <div class="d-flex align-items-center justify-content-center">
+        <div
+          class="col-12 pb-4 d-flex flex-column justify-content-center align-items-center text-center"
+        >
+          <img
+            src="/images/dr.webp"
+            class="rounded-circle border border-3 border-info my-4"
+            style="width: 300px"
+          />
+          <h2 class="website-font text-white display-5 mb-5">
+            This project was supervised by
+            <span class="text-info fw-bold">Dr. Abdelbaset J. Assaf</span><br />
+            from the <span class="text-info">University of Jordan</span>
+          </h2>
         </div>
+      </div>
+    </section>
+    <!--team section-->
+    <section id="team" class="darker-blue-bg min-vh-100">
+      <div
+        class="container min-vh-100 website-font d-flex flex-column justify-content-center align-items-center"
+      >
+        <div
+          class="d-flex flex-column justify-content-center align-items-center mb-3"
+        >
+          <p class="my-1" id="TeamMembers">Team Members</p>
+          <p class="text-info opacity-75 fs-5">The minds behind Signiverse</p>
+        </div>
+
+        <div class="row w-100 g-5 justify-content-between align-items-stretch">
+          <div
+            ng-repeat="item in teamMembers"
+            class="col-12 col-lg-3 d-flex justify-content-center align-items-stretch"
+          >
+            <div class="card w-100 rounded-5 team-card overflow-hidden">
+              <img
+                class="card-img-top object-fit-cover w-100"
+                style="min-height: 240px; max-height: 600px"
+                ng-src="{{item.image}}"
+              />
+              <div
+                class="card-body text-center text-white shadow-lg d-flex flex-column align-items-center justify-content-between"
+                style="background-color: #12166a"
+              >
+                <h4 class="card-title h5 mt-2">{{item.name}}</h4>
+                <p class="card-text small text-white-50">{{item.role}}</p>
+                <a
+                  ng-href="{{item.linkedin}}"
+                  class="btn btn-outline-info btn-lg px-4 rounded-pill"
+                  >LinkedIn</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--Docs -->
+    <section
+      id="Docs"
+      class="dark-blue-bg pt-4 d-flex flex-column align-items-center justify-content-center min-vh-100"
+    >
+      <div class="text-center mb-4">
+        <p class="fw-bold mb-2" id="ResearchAndDocumentation">
+          Research &amp; Documentation
+        </p>
+        <p class="text-white-50 fs-5 mb-0">
+          Explore the IEEE research paper, final report, conference poster, and
+          full documentation detailing Signiverse’s real-time JSL system
+        </p>
+      </div>
+      <div
+        class="container website-font pb-5 d-flex flex-column align-items-start justify-content-center"
+      >
+        <!--nav tabs-->
+        <ul class="nav nav-tabs">
+          <li class="nav-item" ng-repeat="item in items track by item.id">
+            <a
+              class="nav-link"
+              ng-class="{active : selectedTab.id == item.id}"
+              ng-click="$event.preventDefault(); selectTab(item)"
+              >{{item.tabTitle}}</a
+            >
+          </li>
+        </ul>
+        <div class="w-100 overflow-hidden" id="pdfCard">
+          <div
+            class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 px-4 py-3 border-bottom border-info border-opacity-25"
+            style="background: rgba(18, 22, 106, 0.75)"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <span
+                class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold"
+                >{{ selectedTab.badge }}</span
+              >
+              <div>
+                <h5 class="mb-0 text-white fw-semibold">
+                  {{ selectedTab.title }}
+                </h5>
+                <small class="text-white-50">{{ selectedTab.fileName }}</small>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 w-100 w-sm-auto justify-content-end">
+              <a
+                ng-href="{{selectedTab.url}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-info btn-sm px-3 rounded-pill"
+              >
+                <i class="bi bi-box-arrow-up-right me-1"></i> Open
+              </a>
+              <a
+                ng-href="{{selectedTab.url}}"
+                download="{{ selectedTab.fileName }}"
+                class="btn btn-info btn-sm px-3 rounded-pill text-dark fw-semibold"
+              >
+                <i class="bi bi-download me-1"></i> Download
+              </a>
+            </div>
+          </div>
+          <!--tab panes-->
+          <div class="m-4">
+            <div class="tab-content w-100">
+              <div id="pdf1" class="container tab-pane active">
+                <iframe
+                  style="
+                    width: 100%;
+                    min-height: 580px;
+                    max-height: fit-content;
+                  "
+                  class="rounded-4"
+                  ng-src="{{ getTrustedUrl(selectedTab.url) }}"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
     <!--competitions section-->
-    <section id="competitions" class="min-vh-100 d-flex flex-column justify-content-center align-items-center hero">
-        <div class="container my-5 website-font" style="width: 1000px;">
-            <div class="my-3 text-center text-white">
-                <h2 class="Mansalva-font fw-bold" style="font-size: 70px;">Competitions & Achievements</h2>
-                <p class="text-white-50">Highlights of the competitions and hackathons our team has participated in</p>
-            </div>
-            <div id="carouser1" class="carousel slide rounded-4 overflow-hidden shadow-lg" data-bs-ride="carousel">
-                <!-- Indicators/dots -->
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouser1" data-bs-slide-to="0" class="active"></button>
-                    <button type="button" data-bs-target="#carouser1" data-bs-slide-to="1"></button>
-                    <button type="button" data-bs-target="#carouser1" data-bs-slide-to="2"></button>
-                </div>
-                <!-- The slideshow/carousel -->
-                <div class="carousel-inner">
-                    <!-- first item-->
-                    <div class="carousel-item active" data-bs-interval="60000">
-                        <div class="card border-0">
-                            <img src="images/innovateToStart.jpeg" style="height: 500px;" />
-                            <div class="card-img-overlay d-flex flex-column justify-content-end p-4" style="background:linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
-                                <div class="d-flex gap-2 mb-2">
-                                    <span class="badge bg-warning text-dark align-self-start px-3 py-2 fs-6">4th Place Winner 🏅</span>
-                                    <span class="badge bg-success align-self-start px-3 py-2 fs-6">150 JOD Prize 💰</span>
-                                </div>
-                                <h3 class="fw-bold fs-2 text-white">Start to Innovate 2026</h3>
-                                <p class="fs-6 text-light mb-1">
-                                    Organized by <strong>intaj</strong> & <strong>Orange Jordan</strong>.
-                                </p>
-                                <p class="fs-6 text-white-50">
-                                    Signiverse achieved 4th place among top innovative projects, recognizing our impact and technology in empowering the community.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <!--second item-->
-                    <div class="carousel-item" data-bs-interval="60000">
-                        <div class="card border-0">
-                            <img src="images/GJU Event.jpeg" style="height: 500px;" />
-                            <div class="card-img-overlay d-flex flex-column justify-content-end p-4" style="background:linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
-                                <h3 class="card-title fw-bold fs-2 text-white">GJU-3030 Competition 🏫</h3>
-
-                                <p class="card-text fs-6 text-light mb-1">
-                                    Organized by the <strong>Deanship of Student Affairs - German Jordanian University (GJU)</strong>.
-                                </p>
-                                <p class="card-text fs-6 text-white-50">
-                                    Our entire Signiverse team actively engaged in the 30×30 event, pitching our ideas, networking, and representing our project among top university innovators.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <!--third item-->
-                    <div class="carousel-item" data-bs-interval="60000*2">
-                        <div class="card border-0">
-                            <!-- <video class="w-100" autoplay loop muted controls playsinline style="height: 450px; object-fit: cover;">
-                                <source src="/images/v1.mp4" type="video/mp4">
-                                    Your browser does not support the video tag.
-                            </video> -->
-                            <div class="ratio ratio-16x9" style="height: 500px;">
-                                <iframe src="https://www.youtube.com/embed/9Ta5vH2VcQQ?autoplay=1&mute=1&controls=1&rel=0"
-                                        title="Signiverse Demo"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                                        allowfullscreen>
-                                </iframe>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-                <!-- Left and right controls/icons -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouser1" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouser1" data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                </button>
-            </div>
+    <section
+      id="competitions"
+      class="min-vh-100 d-flex flex-column justify-content-center align-items-center hero"
+    >
+      <div
+        class="container d-flex flex-column justify-content-center align-items-stretch my-5"
+        style="width: 100%"
+      >
+        <div class="my-3 text-center text-white">
+          <h2 class="Mansalva-font fw-bold" style="font-size: 70px">
+            Competitions & Achievements
+          </h2>
+          <p class="text-white-50">
+            Highlights of the competitions and hackathons our team has
+            participated in
+          </p>
         </div>
+
+        <div
+          id="carouserl_1"
+          class="carousel slide rounded-4 overflow-hidden shadow-lg"
+          data-bs-ride="carousel"
+        >
+          <!-- Indicators/dots -->
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#carouserl_1"
+              ng-repeat="item in competitions track by $index"
+              data-bs-slide-to="{{ $index }}"
+              ng-class="{ 'active': $first }"
+              aria-current="{{ $first ? 'true' : 'false' }}"
+            ></button>
+          </div>
+
+          <!-- The slideshow/carousel -->
+          <div class="carousel-inner">
+            <div
+              class="carousel-item"
+              ng-repeat="item in competitions track by $index"
+              ng-class="{ 'active': $first }"
+              data-bs-interval="{{ item.interval || 60000 }}"
+            >
+              <div class="card border-0">
+                <!-- حالة الصورة والبطاقة -->
+                <div ng-if="item.type !== 'video'">
+                  <img
+                    ng-src="{{ item.image }}"
+                    alt="{{ item.title }}"
+                    class="d-block w-100"
+                    style="height: 650px; object-fit: fill"
+                  />
+                  <div
+                    class="card-img-overlay d-flex flex-column justify-content-end p-4"
+                    style="
+                      background: linear-gradient(
+                        to top,
+                        rgba(0, 0, 0, 0.85),
+                        transparent
+                      );
+                    "
+                  >
+                    <div
+                      class="d-flex gap-2 mb-2"
+                      ng-if="item.badges && item.badges.length"
+                    >
+                      <span
+                        ng-repeat="badge in item.badges track by $index"
+                        class="badge align-self-start px-3 py-2 fs-6"
+                        ng-class="badge.class"
+                      >
+                        {{ badge.text }}
+                      </span>
+                    </div>
+
+                    <h3 class="fw-bold fs-2 text-white">{{ item.title }}</h3>
+
+                    <p
+                      class="fs-6 text-light mb-1"
+                      ng-if="item.organizerPrefix || item.organizer"
+                    >
+                      {{ item.organizerPrefix }}
+                      <strong ng-if="item.organizer"
+                        >{{ item.organizer }}</strong
+                      >
+                      <span ng-if="item.organizerMiddle"
+                        >{{ item.organizerMiddle }}</span
+                      >
+                      <strong ng-if="item.organizerSecondary"
+                        >{{ item.organizerSecondary }}</strong
+                      >.
+                    </p>
+
+                    <p class="fs-6 text-white-50" ng-if="item.description">
+                      {{ item.description }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- حالة الفيديو (YouTube) -->
+                <div
+                  ng-if="item.type === 'video'"
+                  class="ratio ratio-16x9"
+                  style="height: 650px"
+                >
+                  <iframe
+                    ng-src="{{ item.trustedVideoUrl }}"
+                    title="{{ item.title || 'Signiverse Demo' }}"
+                    allow="
+                      accelerometer;
+                      autoplay;
+                      clipboard-write;
+                      encrypted-media;
+                      gyroscope;
+                      picture-in-picture;
+                      web-share;
+                      fullscreen;
+                    "
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left and right controls/icons -->
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouserl_1"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouserl_1"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- System Architecture Section -->
-    <section id="architecture" class="dark-blue-bg py-5 text-white min-vh-100 d-flex align-items-center justify-content-center">
-        <div class="container my-4 website-font">
-            <!-- Title & Subtitle -->
-            <div class="text-center mb-5">
-                <h1 class="display-4 fw-bold text-info mb-2">System Architecture</h1>
-                <p class="text-white-50 fs-5">How Signiverse processes real-time sign recognition behind the scenes</p>
-            </div>
-
-            <!-- Steps List using Bootstrap Classes Only -->
-            <div class="d-flex flex-column gap-3">
-
-                <!-- Step 1 -->
-                <div class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow">
-                    <span class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">1</span>
-                    <div>
-                        <h5 class="mb-1 fw-bold text-white">Launch App</h5>
-                        <p class="mb-0 text-white-50">Open the <strong>Signiverse</strong> application.</p>
-                    </div>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow">
-                    <span class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">2</span>
-                    <div>
-                        <h5 class="mb-1 fw-bold text-white">Select Game</h5>
-                        <p class="mb-0 text-white-50">Choose a minigame and start playing.</p>
-                    </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow">
-                    <span class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">3</span>
-                    <div>
-                        <h5 class="mb-1 fw-bold text-white">Camera Initialization</h5>
-                        <p class="mb-0 text-white-50">The live device camera and sign target panel open automatically.</p>
-                    </div>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="arch-card d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow">
-                    <span class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">4</span>
-                    <div>
-                        <h5 class="mb-1 fw-bold text-white">Landmark Tracking</h5>
-                        <p class="mb-0 text-white-50">Integrated <strong>MediaPipe plugin</strong> scans hand & body landmarks in real-time.</p>
-                    </div>
-                </div>
-
-                <!-- Step 5 -->
-                <div class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow">
-                    <span class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">5</span>
-                    <div>
-                        <h5 class="mb-1 fw-bold text-white">API Request</h5>
-                        <p class="mb-0 text-white-50">Sends processed sequence data as JSON request to <strong>FastAPI hosted on Render</strong>.</p>
-                    </div>
-                </div>
-
-                <!-- Step 6 -->
-                <div class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow">
-                    <span class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">6</span>
-                    <div>
-                        <h5 class="mb-1 fw-bold text-white">Prediction Output</h5>
-                        <p class="mb-0 text-white-50">FastAPI backend processes the sequence and returns the predicted sign.</p>
-                    </div>
-                </div>
-
-                <!-- Step 7: Decision Box -->
-                <div class="p-4 rounded-4 bg-dark bg-opacity-75 border border-info shadow-lg mt-2">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="badge bg-info text-dark rounded-circle me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">7</span>
-                        <h5 class="mb-0 text-info fw-bold fs-4">Verification & Gamification Loop</h5>
-                    </div>
-
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 bg-success bg-opacity-20 border border-success h-100">
-                                <span class="badge bg-success mb-2 fs-6">Match Correct ✅</span>
-                                <p class="small text-light mb-0">Player receives instant correct sign feedback, progresses in the game, and gets stars.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 bg-danger bg-opacity-20 border border-danger h-100">
-                                <span class="badge bg-danger mb-2 fs-6">Mismatch ❌</span>
-                                <p class="small text-light mb-0">Player gets feedback to try again and cannot progress until performed correctly.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section
+      id="architecture"
+      class="dark-blue-bg py-5 text-white min-vh-100 d-flex align-items-center justify-content-center"
+    >
+      <div class="container my-4 website-font">
+        <!-- Title & Subtitle -->
+        <div class="text-center mb-5">
+          <h1 class="display-4 fw-bold text-info mb-2">System Architecture</h1>
+          <p class="text-white-50 fs-5">
+            How Signiverse processes real-time sign recognition behind the
+            scenes
+          </p>
         </div>
+
+        <!-- Steps List using Bootstrap Classes Only -->
+        <div class="d-flex flex-column gap-3">
+          <!-- Step 1 -->
+          <div
+            class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow"
+          >
+            <span
+              class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center"
+              style="width: 45px; height: 45px"
+              >1</span
+            >
+            <div>
+              <h5 class="mb-1 fw-bold text-white">Launch App</h5>
+              <p class="mb-0 text-white-50">
+                Open the <strong>Signiverse</strong> application.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow"
+          >
+            <span
+              class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center"
+              style="width: 45px; height: 45px"
+              >2</span
+            >
+            <div>
+              <h5 class="mb-1 fw-bold text-white">Select Game</h5>
+              <p class="mb-0 text-white-50">
+                Choose a minigame and start playing.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow"
+          >
+            <span
+              class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center"
+              style="width: 45px; height: 45px"
+              >3</span
+            >
+            <div>
+              <h5 class="mb-1 fw-bold text-white">Camera Initialization</h5>
+              <p class="mb-0 text-white-50">
+                The live device camera and sign target panel open automatically.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div
+            class="arch-card d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow"
+          >
+            <span
+              class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center"
+              style="width: 45px; height: 45px"
+              >4</span
+            >
+            <div>
+              <h5 class="mb-1 fw-bold text-white">Landmark Tracking</h5>
+              <p class="mb-0 text-white-50">
+                Integrated <strong>MediaPipe plugin</strong> scans hand & body
+                landmarks in real-time.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div
+            class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow"
+          >
+            <span
+              class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center"
+              style="width: 45px; height: 45px"
+              >5</span
+            >
+            <div>
+              <h5 class="mb-1 fw-bold text-white">API Request</h5>
+              <p class="mb-0 text-white-50">
+                Sends processed sequence data as JSON request to
+                <strong>FastAPI hosted on Render</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div
+            class="d-flex align-items-center p-3 rounded-4 bg-dark bg-opacity-50 border border-info border-opacity-25 shadow"
+          >
+            <span
+              class="badge bg-info text-dark rounded-circle p-3 me-3 fs-5 d-flex align-items-center justify-content-center"
+              style="width: 45px; height: 45px"
+              >6</span
+            >
+            <div>
+              <h5 class="mb-1 fw-bold text-white">Prediction Output</h5>
+              <p class="mb-0 text-white-50">
+                FastAPI backend processes the sequence and returns the predicted
+                sign.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 7: Decision Box -->
+          <div
+            class="p-4 rounded-4 bg-dark bg-opacity-75 border border-info shadow-lg mt-2"
+          >
+            <div class="d-flex align-items-center mb-3">
+              <span
+                class="badge bg-info text-dark rounded-circle me-3 fs-5 d-flex align-items-center justify-content-center"
+                style="width: 45px; height: 45px"
+                >7</span
+              >
+              <h5 class="mb-0 text-info fw-bold fs-4">
+                Verification & Gamification Loop
+              </h5>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div
+                  class="p-3 rounded-3 bg-success bg-opacity-20 border border-success h-100"
+                >
+                  <span class="badge bg-success mb-2 fs-6"
+                    >Match Correct ✅</span
+                  >
+                  <p class="small text-light mb-0">
+                    Player receives instant correct sign feedback, progresses in
+                    the game, and gets stars.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div
+                  class="p-3 rounded-3 bg-danger bg-opacity-20 border border-danger h-100"
+                >
+                  <span class="badge bg-danger mb-2 fs-6">Mismatch ❌</span>
+                  <p class="small text-light mb-0">
+                    Player gets feedback to try again and cannot progress until
+                    performed correctly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
+
     <!-- Footer Section -->
-    <footer class="darker-blue-bg text-white border-top border-info border-opacity-25 pt-5 pb-3 position-relative overflow-hidden">
-        <div class="container position-relative" style="z-index: 1;">
-            <div class="row g-4 justify-content-between mb-4">
+    <footer
+      class="darker-blue-bg text-white border-top border-info border-opacity-25 pt-5 pb-3 position-relative overflow-hidden"
+    >
+      <!-- خلفية جمالية خفيفة (اختياري) -->
+      <div class="container position-relative" style="z-index: 1">
+        <div class="row g-4 justify-content-between mb-4">
+          <!-- Column 1: About Signiverse -->
+          <div class="col-12 col-lg-4 text-center text-lg-start">
+            <h3 class="hero-title text-info fs-2 mb-3">Signiverse</h3>
+            <p class="text-white-50 small mb-3">
+              An AI-powered serious mobile game designed to help Deaf and
+              Hard-of-Hearing children in Jordan master Jordanian Sign Language
+              (JSL) through real-time feedback and gamified learning.
+            </p>
+            <span
+              class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill small"
+            >
+              🎓 University of Jordan - Graduation Project
+            </span>
+          </div>
 
-                <!-- Column 1: About Signiverse -->
-                <div class="col-12 col-lg-4 text-center text-lg-start">
-                    <h3 class="hero-title text-info fs-2 mb-3">Signiverse</h3>
-                    <p class="text-white-50 small mb-3">
-                        An AI-powered serious mobile game designed to help Deaf and Hard-of-Hearing children in Jordan master Jordanian Sign Language (JSL) through real-time feedback and gamified learning.
-                    </p>
-                    <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill small">
-                        🎓 University of Jordan - Graduation Project
-                    </span>
-                </div>
+          <!-- Column 2: Tech Stack / Powered By -->
+          <div class="col-6 col-md-4 col-lg-3 text-center text-lg-start">
+            <h5 class="my-font text-info mb-3 fs-5">Powered By</h5>
+            <ul
+              class="list-unstyled text-white-50 small d-flex flex-column gap-2"
+            >
+              <li><i class="bi bi-cpu text-info me-2"></i>Unity 3D Engine</li>
+              <li>
+                <i class="bi bi-camera text-info me-2"></i>MediaPipe Landmark
+                Tracking
+              </li>
+              <li>
+                <i class="bi bi-lightning text-info me-2"></i>FastAPI & Python
+              </li>
+              <li>
+                <i class="bi bi-cloud text-info me-2"></i>Render Cloud Hosting
+              </li>
+            </ul>
+          </div>
 
-                <!-- Column 2: Tech Stack / Powered By -->
-                <div class="col-6 col-md-4 col-lg-3 text-center text-lg-start">
-                    <h5 class="my-font text-info mb-3 fs-5">Powered By</h5>
-                    <ul class="list-unstyled text-white-50 small d-flex flex-column gap-2">
-                        <li><i class="bi bi-cpu text-info me-2"></i>Unity 3D Engine</li>
-                        <li><i class="bi bi-camera text-info me-2"></i>MediaPipe Landmark Tracking</li>
-                        <li><i class="bi bi-lightning text-info me-2"></i>FastAPI & Python</li>
-                        <li><i class="bi bi-cloud text-info me-2"></i>Render Cloud Hosting</li>
-                    </ul>
-                </div>
+          <!-- Column 3: Quick Navigation -->
+          <div class="col-6 col-md-4 col-lg-2 text-center text-lg-start">
+            <h5 class="my-font text-info mb-3 fs-5">Quick Links</h5>
+            <ul
+              class="list-unstyled text-white-50 small d-flex flex-column gap-2"
+            >
+              <li>
+                <a
+                  href="#introductionSection"
+                  class="text-white-50 text-decoration-none hover-info"
+                  >Introduction</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#team"
+                  class="text-white-50 text-decoration-none hover-info"
+                  >Our Team</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#architecture"
+                  class="text-white-50 text-decoration-none hover-info"
+                  >System Architecture</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/docs/SigniVerse_Final_Documentation.pdf"
+                  download
+                  class="text-white-50 text-decoration-none hover-info"
+                  >Documentation (PDF)</a
+                >
+              </li>
+            </ul>
+          </div>
 
-                <!-- Column 3: Quick Navigation -->
-                <div class="col-6 col-md-4 col-lg-2 text-center text-lg-start">
-                    <h5 class="my-font text-info mb-3 fs-5">Quick Links</h5>
-                    <ul class="list-unstyled text-white-50 small d-flex flex-column gap-2">
-                        <li><a href="#challenge" class="text-white-50 text-decoration-none hover-info">The Challenge</a></li>
-                        <li><a href="#team" class="text-white-50 text-decoration-none hover-info">Our Team</a></li>
-                        <li><a href="#architecture" class="text-white-50 text-decoration-none hover-info">System Architecture</a></li>
-                        <li><a href="/docs/SigniVerse_Final_Documentation.pdf" download class="text-white-50 text-decoration-none hover-info">Documentation (PDF)</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 4: Key Features -->
-                <div class="col-12 col-md-4 col-lg-3 text-center text-lg-start">
-                    <h5 class="my-font text-info mb-3 fs-5">Key Highlights</h5>
-                    <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
-                        <span class="badge bg-dark bg-opacity-50 text-light border border-secondary px-2 py-2">Real-Time JSL</span>
-                        <span class="badge bg-dark bg-opacity-50 text-light border border-secondary px-2 py-2">Interactive Minigames</span>
-                        <span class="badge bg-dark bg-opacity-50 text-light border border-secondary px-2 py-2">4th Place Innovate 2026</span>
-                    </div>
-                </div>
-
+          <!-- Column 4: Key Features -->
+          <div class="col-12 col-md-4 col-lg-3 text-center text-lg-start">
+            <h5 class="my-font text-info mb-3 fs-5">Key Highlights</h5>
+            <div
+              class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start"
+            >
+              <span
+                class="badge bg-dark bg-opacity-50 text-light border border-secondary px-2 py-2"
+                >Real-Time JSL</span
+              >
+              <span
+                class="badge bg-dark bg-opacity-50 text-light border border-secondary px-2 py-2"
+                >Interactive Minigames</span
+              >
+              <span
+                class="badge bg-dark bg-opacity-50 text-light border border-secondary px-2 py-2"
+                >4th Place Innovate 2026</span
+              >
             </div>
-
-            <hr class="border-secondary opacity-25 my-4">
-
-            <!-- Bottom Copyright Row -->
-            <div class="row align-items-center justify-content-between text-center text-md-start small text-white-50">
-                <div class="col-12 col-md-6 mb-2 mb-md-0">
-                    &copy; 2026 <strong class="text-white">Signiverse Team</strong>. All rights reserved.
-                </div>
-                <div class="col-12 col-md-6 text-center text-md-end">
-                    <span>Designed & Developed with ❤️ for JSL Learners in Jordan</span>
-                </div>
-            </div>
+          </div>
         </div>
+
+        <hr class="border-secondary opacity-25 my-4" />
+
+        <!-- Bottom Copyright Row -->
+        <div
+          class="row align-items-center justify-content-between text-center text-md-start small text-white-50"
+        >
+          <div class="col-12 col-md-6 mb-2 mb-md-0">
+            &copy; 2026 <strong class="text-white">Signiverse Team</strong>. All
+            rights reserved.
+          </div>
+          <div class="col-12 col-md-6 text-center text-md-end">
+            <span>Designed & Developed with ❤️ for JSL Learners in Jordan</span>
+          </div>
+        </div>
+      </div>
     </footer>
-</body>
+    <script src="angular.js"></script>
+  </body>
 </html>
