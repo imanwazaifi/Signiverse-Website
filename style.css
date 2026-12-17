@@ -19,7 +19,7 @@
             }*/
 .hero {
   font-family: "Fredoka", sans-serif;
-  background-image: url("/images/background_sky1_l.png");
+  background-image: url("./images/background_sky1_l.png");
   background-repeat: repeat;
   animation: moveBG 20s linear infinite;
 }
