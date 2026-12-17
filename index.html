@@ -1,6 +1,8 @@
 <!doctype html>
 <html>
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 
     <link
@@ -227,9 +229,7 @@
                 >{{ selectedTab.badge }}</span
               >
               <div>
-                <h5 class="mb-0 text-white fw-semibold">
-                  {{ selectedTab.title }}
-                </h5>
+                <h6 class="mb-0 text-white fw-bold">{{ selectedTab.title }}</h6>
                 <small class="text-white-50">{{ selectedTab.fileName }}</small>
               </div>
             </div>
@@ -281,9 +281,9 @@
         style="width: 100%"
       >
         <div class="my-3 text-center text-white">
-          <h2 class="Mansalva-font fw-bold" style="font-size: 70px">
+          <p class="Mansalva-font fw-bold" style="font-size: 40px">
             Competitions & Achievements
-          </h2>
+          </p>
           <p class="text-white-50">
             Highlights of the competitions and hackathons our team has
             participated in
@@ -293,15 +293,17 @@
         <div
           id="carouserl_1"
           class="carousel slide rounded-4 overflow-hidden shadow-lg"
+          data-bs-ride="carousel"
         >
           <!-- Indicators/dots -->
           <div class="carousel-indicators">
             <button
               type="button"
+              data-bs-target="#carouserl_1"
               ng-repeat="item in competitions track by $index"
-              ng-class="{ 'active': activeIndex === $index }"
-              aria-current="{{ activeIndex === $index ? 'true' : 'false' }}"
-              ng-click="goToSlide($index)"
+              data-bs-slide-to="{{ $index }}"
+              ng-class="{ 'active': $first }"
+              aria-current="{{ $first ? 'true' : 'false' }}"
             ></button>
           </div>
 
@@ -310,16 +312,16 @@
             <div
               class="carousel-item"
               ng-repeat="item in competitions track by $index"
-              ng-class="{ 'active': activeIndex === $index }"
+              ng-class="{ 'active': $first }"
+              data-bs-interval="{{ item.interval || 60000 }}"
             >
-              <div class="card border-0 position-relative">
-                <!-- حالة الصورة والبطاقة -->
+              <div class="card border-0">
                 <div ng-if="item.type !== 'video'">
                   <img
                     ng-src="{{ item.image }}"
                     alt="{{ item.title }}"
                     class="d-block w-100"
-                    style="height: 650px; object-fit: cover"
+                    style="height: 550px; object-fit: fill"
                   />
                   <div
                     class="card-img-overlay d-flex flex-column justify-content-end p-4"
@@ -372,7 +374,7 @@
                 <div
                   ng-if="item.type === 'video'"
                   class="ratio ratio-16x9"
-                  style="height: 650px"
+                  style="height: 550px"
                 >
                   <iframe
                     ng-src="{{ item.trustedVideoUrl }}"
@@ -398,14 +400,16 @@
           <button
             class="carousel-control-prev"
             type="button"
-            ng-click="prevSlide()"
+            data-bs-target="#carouserl_1"
+            data-bs-slide="prev"
           >
             <span class="carousel-control-prev-icon"></span>
           </button>
           <button
             class="carousel-control-next"
             type="button"
-            ng-click="nextSlide()"
+            data-bs-target="#carouserl_1"
+            data-bs-slide="next"
           >
             <span class="carousel-control-next-icon"></span>
           </button>

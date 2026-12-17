@@ -61,49 +61,7 @@ angular.module("myApp", []).controller("myCtrl", [
         linkedin: "https://www.linkedin.com/in/yara1604/",
       },
     ];
-    $scope.slides = [
-      {
-        type: "image",
-        interval: 60000,
-        image: "images/innovateToStart.jpeg",
-        title: "Start to Innovate 2026",
-        organizerPrefix: "Organized by ",
-        organizers: [
-          { name: "intaj", suffix: " & " },
-          { name: "Orange Jordan", suffix: "." },
-        ],
-        description:
-          "Signiverse achieved 4th place among top innovative projects, recognizing our impact and technology in empowering the community.",
-        badges: [
-          { text: "4th Place Winner 🏅", className: "bg-warning text-dark" },
-          { text: "150 JOD Prize 💰", className: "bg-success" },
-        ],
-      },
-      {
-        type: "image",
-        interval: 60000,
-        image: "images/GJU Event.jpeg",
-        title: "GJU-3030 Competition 🏫",
-        organizerPrefix: "Organized by the ",
-        organizers: [
-          {
-            name: "Deanship of Student Affairs - German Jordanian University (GJU)",
-            suffix: ".",
-          },
-        ],
-        description:
-          "Our entire Signiverse team actively engaged in the 30×30 event, pitching our ideas, networking, and representing our project among top university innovators.",
-        badges: [],
-      },
-      {
-        type: "youtube",
-        interval: 120000,
-        title: "Signiverse Demo",
-        videoUrl: $sce.trustAsResourceUrl(
-          "https://www.youtube.com/embed/9Ta5vH2VcQQ?autoplay=1&mute=1&controls=1&rel=0",
-        ),
-      },
-    ];
+
     $scope.competitions = [
       {
         type: "card",
@@ -120,6 +78,22 @@ angular.module("myApp", []).controller("myCtrl", [
         organizerSecondary: "Orange Jordan",
         description:
           "Signiverse achieved 4th place among top innovative projects, recognizing our impact and technology in empowering the community.",
+      },
+      {
+        type: "card",
+        image: "images/AIExpo.jpeg",
+        interval: 60000,
+        badges: [
+          { text: "3th Place Winner 🏅", class: "bg-warning text-dark" },
+          { text: "50 JOD Prize 💰", class: "bg-success" },
+        ],
+        title: "IEEE CIS AI Research Contest 2026",
+        organizerPrefix: "Organized by ",
+        organizer: "IEEE CIS",
+        organizerMiddle: "",
+        organizerSecondary: "",
+        description:
+          "Signiverse research paper achieved 3th place overall among universities accross Jordan",
       },
       {
         type: "card",
