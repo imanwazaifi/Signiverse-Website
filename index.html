@@ -293,17 +293,15 @@
         <div
           id="carouserl_1"
           class="carousel slide rounded-4 overflow-hidden shadow-lg"
-          data-bs-ride="carousel"
         >
           <!-- Indicators/dots -->
           <div class="carousel-indicators">
             <button
               type="button"
-              data-bs-target="#carouserl_1"
               ng-repeat="item in competitions track by $index"
-              data-bs-slide-to="{{ $index }}"
-              ng-class="{ 'active': $first }"
-              aria-current="{{ $first ? 'true' : 'false' }}"
+              ng-class="{ 'active': activeIndex === $index }"
+              aria-current="{{ activeIndex === $index ? 'true' : 'false' }}"
+              ng-click="goToSlide($index)"
             ></button>
           </div>
 
@@ -312,17 +310,16 @@
             <div
               class="carousel-item"
               ng-repeat="item in competitions track by $index"
-              ng-class="{ 'active': $first }"
-              data-bs-interval="{{ item.interval || 60000 }}"
+              ng-class="{ 'active': activeIndex === $index }"
             >
-              <div class="card border-0">
+              <div class="card border-0 position-relative">
                 <!-- حالة الصورة والبطاقة -->
                 <div ng-if="item.type !== 'video'">
                   <img
                     ng-src="{{ item.image }}"
                     alt="{{ item.title }}"
                     class="d-block w-100"
-                    style="height: 650px; object-fit: fill"
+                    style="height: 650px; object-fit: cover"
                   />
                   <div
                     class="card-img-overlay d-flex flex-column justify-content-end p-4"
@@ -401,16 +398,14 @@
           <button
             class="carousel-control-prev"
             type="button"
-            data-bs-target="#carouserl_1"
-            data-bs-slide="prev"
+            ng-click="prevSlide()"
           >
             <span class="carousel-control-prev-icon"></span>
           </button>
           <button
             class="carousel-control-next"
             type="button"
-            data-bs-target="#carouserl_1"
-            data-bs-slide="next"
+            ng-click="nextSlide()"
           >
             <span class="carousel-control-next-icon"></span>
           </button>

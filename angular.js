@@ -104,21 +104,10 @@ angular.module("myApp", []).controller("myCtrl", [
         ),
       },
     ];
-    $scope.selectedTab = $scope.items[0];
-
-    $scope.selectTab = function (item) {
-      $scope.selectedTab = item;
-    };
-
-    $scope.getTrustedUrl = function (url) {
-      return url ? $sce.trustAsResourceUrl(url) : "";
-    };
-
-    //----------
     $scope.competitions = [
       {
         type: "card",
-        image: "/images/innovateToStart.jpeg",
+        image: "images/innovateToStart.jpeg",
         interval: 60000,
         badges: [
           { text: "4th Place Winner 🏅", class: "bg-warning text-dark" },
@@ -134,7 +123,7 @@ angular.module("myApp", []).controller("myCtrl", [
       },
       {
         type: "card",
-        image: "/images/GJU Event.jpeg",
+        image: "images/GJU Event.jpeg",
         interval: 60000,
         badges: [],
         title: "GJU-3030 Competition 🏫",
@@ -155,5 +144,32 @@ angular.module("myApp", []).controller("myCtrl", [
         ),
       },
     ];
+    $scope.selectedTab = $scope.items[0];
+
+    $scope.selectTab = function (item) {
+      $scope.selectedTab = item;
+    };
+
+    $scope.getTrustedUrl = function (url) {
+      return url ? $sce.trustAsResourceUrl(url) : "";
+    };
+    $scope.activeIndex = 0;
+
+    $scope.goToSlide = function (index) {
+      $scope.activeIndex = index;
+    };
+
+    $scope.nextSlide = function () {
+      $scope.activeIndex =
+        ($scope.activeIndex + 1) % $scope.competitions.length;
+    };
+
+    $scope.prevSlide = function () {
+      $scope.activeIndex =
+        ($scope.activeIndex - 1 + $scope.competitions.length) %
+        $scope.competitions.length;
+    };
+
+    //----------
   },
 ]);
