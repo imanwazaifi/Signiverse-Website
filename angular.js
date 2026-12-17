@@ -65,7 +65,7 @@ angular.module("myApp", []).controller("myCtrl", [
       {
         type: "image",
         interval: 60000,
-        image: "/images/innovateToStart.jpeg",
+        image: "images/innovateToStart.jpeg",
         title: "Start to Innovate 2026",
         organizerPrefix: "Organized by ",
         organizers: [
@@ -82,7 +82,7 @@ angular.module("myApp", []).controller("myCtrl", [
       {
         type: "image",
         interval: 60000,
-        image: "/images/GJU Event.jpeg",
+        image: "images/GJU Event.jpeg",
         title: "GJU-3030 Competition 🏫",
         organizerPrefix: "Organized by the ",
         organizers: [
