@@ -6,17 +6,6 @@
   font-family: "Mansalva";
   src: url("./fonts/Mansalva-Regular.ttf") format("truetype");
 }
-
-/*.Mansalva-font {
-                font-family: 'Mansalva', cursive !important;
-            }*/
-/*.hero-title {
-                font-family: 'Mansalva', cursive !important;
-                font-size: 100px;
-            }*/
-/*.my-font {
-                font-family: 'Henny_Penny', cursive !important;
-            }*/
 .hero {
   font-family: "Fredoka", sans-serif;
   background-image: url("images/background_sky1_l.png");
@@ -116,7 +105,7 @@ div#introductionCard {
 .introduction-text {
   font-weight: 300;
   color: white;
-  font-size: xx-large;
+  font-size: 20px;
   line-height: 1.4;
   font-family: "Fredoka", sans-serif;
 }
@@ -135,12 +124,14 @@ div#pdfCard {
   border-radius: 0 1rem 1rem 1rem;
   background-color: #0c043d;
   box-shadow: 1px 1px 7px aqua;
+  max-height: 550px;
+  max-width: 100%;
 }
 
 p#ResearchAndDocumentation {
   color: white;
-  font-size: 40px;
-  font-weight: 600;
+  font-size: 35px;
+  font-weight: 500;
   text-shadow: 2px 3px 20px aqua;
 }
 
