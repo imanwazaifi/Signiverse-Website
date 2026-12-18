@@ -93,20 +93,15 @@ div#introductionCard {
   margin-block: 100px;
   background-color: #0f159a61;
   border-radius: 40px;
-  padding: 40px;
   border: 0.5px solid aqua;
   backdrop-filter: blur(20px);
   box-shadow: 0.3px 0.3px 6px 0px aqua;
-}
-.introduction-text {
-  font-weight: 300;
 }
 
 .introduction-text {
   font-weight: 300;
   color: white;
-  font-size: 20px;
-  line-height: 1.4;
+  font-size: 10px;
   font-family: "Fredoka", sans-serif;
 }
 
@@ -115,8 +110,8 @@ section#introductionSection {
 }
 p#introHead {
   color: white;
-  font-size: 40px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   text-shadow: 2px 3px 20px aqua;
 }
 div#pdfCard {
@@ -137,10 +132,41 @@ p#ResearchAndDocumentation {
 
 p#TeamMembers {
   color: white;
-  font-size: 70px;
+  font-size: 40px;
   font-weight: 600;
   text-shadow: 2px 3px 20px aqua;
 }
 section#competitions {
   font-family: "Fredoka", sans-serif;
+}
+@media (min-width: 768px) {
+  div#introductionCard {
+    padding: 40px;
+  }
+  p#introHead {
+    font-size: 30px;
+  }
+
+  .introduction-text {
+    font-size: 25px;
+    line-height: 2;
+  }
+
+  p#TeamMembers {
+    font-size: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-tabs .nav-item.show .nav-link,
+  .nav-tabs .nav-link {
+    min-width: 90px;
+    font-size: 10px;
+  }
+
+  .nav-tabs .nav-item.show .nav-link,
+  .nav-tabs .nav-link:hover:not(.active) {
+    min-width: 90px;
+    font-size: 10px;
+  }
 }

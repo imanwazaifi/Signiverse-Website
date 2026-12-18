@@ -93,7 +93,7 @@ angular.module("myApp", []).controller("myCtrl", [
         organizerMiddle: "",
         organizerSecondary: "",
         description:
-          "Signiverse research paper achieved 3th place overall among universities accross Jordan",
+          "Signiverse research paper achieved 3th place overall among universities accross Jordan, recognizing our impact and technology in empowering the community.",
       },
       {
         type: "card",
@@ -118,6 +118,61 @@ angular.module("myApp", []).controller("myCtrl", [
         ),
       },
     ];
+    $scope.workflowSteps = [
+      {
+        step: 1,
+        title: "Launch App",
+        description: "Open the Signiverse application.",
+        extraClass: "",
+      },
+      {
+        step: 2,
+        title: "Select Game",
+        description: "Choose a minigame and start playing.",
+        extraClass: "",
+      },
+      {
+        step: 3,
+        title: "Camera Initialization",
+        description:
+          "The live device camera and sign target panel open automatically.",
+        extraClass: "",
+      },
+      {
+        step: 4,
+        title: "Landmark Tracking",
+        description:
+          "Integrated MediaPipe plugin scans hand & body landmarks in real-time.",
+        extraClass: "arch-card",
+      },
+      {
+        step: 5,
+        title: "API Request",
+        description:
+          "Sends processed sequence data as JSON request to FastAPI hosted on Render.",
+        extraClass: "",
+      },
+      {
+        step: 6,
+        title: "Prediction Output",
+        description:
+          "FastAPI backend processes the sequence and returns the predicted sign.",
+        extraClass: "",
+      },
+    ];
+
+    $scope.finalVerification = {
+      step: 7,
+      title: "Verification & Gamification Loop",
+      match: {
+        badge: "Match Correct ✅",
+        text: "Player receives instant correct sign feedback, progresses in the game, and gets stars.",
+      },
+      mismatch: {
+        badge: "Mismatch ❌",
+        text: "Player gets feedback to try again and cannot progress until performed correctly.",
+      },
+    };
     $scope.selectedTab = $scope.items[0];
 
     $scope.selectTab = function (item) {
